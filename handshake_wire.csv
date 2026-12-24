@@ -1,0 +1,4 @@
+theta,battery_fraction,threat_level,runs,keys_agree,m1_ClientHello_B,m2_ServerHello_B,m3_KeyExchange_B,total_B
+ML-KEM-512,0.1,0,20,20,5474,4126,4078,13678
+ML-KEM-768,1.0,1,20,20,5474,4510,4398,14382
+ML-KEM-1024,1.0,3,20,20,5474,4894,4878,15246

@@ -1,0 +1,4 @@
+ml-kem-512 m4fspeed==clean testvectors IDENTICAL
+ml-kem-768 m4fspeed==clean testvectors IDENTICAL
+ml-kem-1024 m4fspeed==clean testvectors IDENTICAL
+ml-dsa-65 m4f==clean testvectors IDENTICAL

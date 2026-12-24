@@ -1,0 +1,10 @@
+==========================
+keypair stack usage:
+60824
+sign stack usage:
+68872
+verify stack usage:
+9888
+Signature valid!
+
+#

@@ -1,0 +1,7 @@
+variant,device_operations,wire_B,device_comp_ms,device_comp_mJ,air_time_ms,total_mJ_30mW,total_mJ_45mW,total_mJ_60mW,authentication
+QPKI-SmartHome steady state (adaptive mix),Encaps + Verify + Sign,14341,55.09,16.18,510.3,31.49,39.14,46.8,"mutual, signature"
+"QPKI-SmartHome steady state, ML-KEM-768",ML-KEM-768.encaps + ML-DSA-65.verify + ML-DSA-65.sign,14382,55.17,16.2,511.8,31.56,39.23,46.91,"mutual, signature"
+"QPKI-SmartHome enrolment handshake (first contact, gateway chain verified)",ML-KEM-768.encaps + ML-DSA-65.verify + ML-DSA-65.verify + ML-DSA-87.verify + ML-DSA-65.sign,27092,94.51,27.76,963.7,56.67,71.12,85.58,"mutual, signature"
+"PQ-TLS-style, uncompressed chain every handshake (same-model analogue of PQ-TLS-IoT)",ML-KEM-768.encaps + ML-DSA-65.verify + ML-DSA-65.verify + ML-DSA-87.verify + ML-DSA-65.sign,34346,94.51,27.76,1221.8,64.41,82.74,101.06,"mutual, signature"
+"KEMTLS-style (static gateway KEM key, device signs once)",ML-KEM-768.encaps + ML-DSA-65.sign,9921,40.79,11.98,353.2,22.57,27.87,33.17,"gateway implicit (KEM), device signature"
+"KEM-only, unauthenticated (same-model analogue of Kyber-Raw)",ML-KEM-768.encaps,2307,3.92,1.15,82.5,3.63,4.86,6.1,none

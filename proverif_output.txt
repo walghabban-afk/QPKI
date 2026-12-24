@@ -1,0 +1,405 @@
+Process 0 (that is, the initial process):
+{1}new skD: skey;
+{2}new skG: skey;
+{3}out(c, spk(skD));
+{4}out(c, spk(skG));
+(
+    {5}!
+    {6}let skD_1: skey = skD in
+    {7}let pkG: pkey = spk(skG) in
+    {8}in(c, theta: bitstring);
+    {9}new nc: nonce;
+    {10}let pkD: pkey = spk(skD_1) in
+    {11}out(c, (ClientHello,theta,pkD,nc));
+    {12}in(c, (=ServerHello,ek: ekey,ns: nonce,sig: bitstring));
+    {13}if (checksign(sig,h((ClientHello,theta,pkD,pkG,ek,nc,ns)),pkG) = true) then
+    {14}new k: key;
+    {15}let ct: bitstring = encaps(k,ek) in
+    {16}let tr: bitstring = h(((ClientHello,theta,pkD,nc),(ServerHello,ek,ns,sig))) in
+    {17}event CommitD(pkD,pkG,theta,nc,ns,ek);
+    {18}event RunningD(pkD,pkG,theta,nc,ns,ek,ct);
+    {19}out(c, (KeyExchange,ct,sign((ct,tr),skD_1)));
+    {20}out(c, senc(secretD,kdf(k,nc,ns)))
+) | (
+    {21}!
+    {22}let skG_1: skey = skG in
+    {23}let pkD_1: pkey = spk(skD) in
+    {24}in(c, (=ClientHello,t: bitstring,=pkD_1,nc_1: nonce));
+    {25}new ns_1: nonce;
+    {26}new dk: dkey;
+    {27}let pkG_1: pkey = spk(skG_1) in
+    {28}let ek_1: ekey = epk(dk) in
+    {29}let sig_1: bitstring = sign(h((ClientHello,t,pkD_1,pkG_1,ek_1,nc_1,ns_1)),skG_1) in
+    {30}event RunningG(pkD_1,pkG_1,t,nc_1,ns_1,ek_1);
+    {31}out(c, (ServerHello,ek_1,ns_1,sig_1));
+    {32}in(c, (=KeyExchange,ct_1: bitstring,sigd: bitstring));
+    {33}let tr_1: bitstring = h(((ClientHello,t,pkD_1,nc_1),(ServerHello,ek_1,ns_1,sig_1))) in
+    {34}if (checksign(sigd,(ct_1,tr_1),pkD_1) = true) then
+    {35}let k_1: key = decaps(ct_1,dk) in
+    {36}event CommitG(pkD_1,pkG_1,t,nc_1,ns_1,ek_1,ct_1);
+    {37}out(c, senc(secretG,kdf(k_1,nc_1,ns_1)))
+) | (
+    {38}phase 1;
+    {39}out(c, (skD,skG))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new skD: skey;
+{2}new skG: skey;
+{3}out(c, spk(skD));
+{4}out(c, spk(skG));
+(
+    {5}!
+    {8}in(c, theta: bitstring);
+    {9}new nc: nonce;
+    {6}let skD_1: skey = skD in
+    {10}let pkD: pkey = spk(skD_1) in
+    {11}out(c, (ClientHello,theta,pkD,nc));
+    {12}in(c, (=ServerHello,ek: ekey,ns: nonce,sig: bitstring));
+    {7}let pkG: pkey = spk(skG) in
+    {13}if (checksign(sig,h((ClientHello,theta,pkD,pkG,ek,nc,ns)),pkG) = true) then
+    {14}new k: key;
+    {17}event CommitD(pkD,pkG,theta,nc,ns,ek);
+    {15}let ct: bitstring = encaps(k,ek) in
+    {18}event RunningD(pkD,pkG,theta,nc,ns,ek,ct);
+    {16}let tr: bitstring = h(((ClientHello,theta,pkD,nc),(ServerHello,ek,ns,sig))) in
+    {19}out(c, (KeyExchange,ct,sign((ct,tr),skD_1)));
+    {20}out(c, senc(secretD,kdf(k,nc,ns)))
+) | (
+    {21}!
+    {23}let pkD_1: pkey = spk(skD) in
+    {24}in(c, (=ClientHello,t: bitstring,=pkD_1,nc_1: nonce));
+    {25}new ns_1: nonce;
+    {26}new dk: dkey;
+    {28}let ek_1: ekey = epk(dk) in
+    {22}let skG_1: skey = skG in
+    {27}let pkG_1: pkey = spk(skG_1) in
+    {30}event RunningG(pkD_1,pkG_1,t,nc_1,ns_1,ek_1);
+    {29}let sig_1: bitstring = sign(h((ClientHello,t,pkD_1,pkG_1,ek_1,nc_1,ns_1)),skG_1) in
+    {31}out(c, (ServerHello,ek_1,ns_1,sig_1));
+    {32}in(c, (=KeyExchange,ct_1: bitstring,sigd: bitstring));
+    {33}let tr_1: bitstring = h(((ClientHello,t,pkD_1,nc_1),(ServerHello,ek_1,ns_1,sig_1))) in
+    {34}if (checksign(sigd,(ct_1,tr_1),pkD_1) = true) then
+    {35}let k_1: key = decaps(ct_1,dk) in
+    {36}event CommitG(pkD_1,pkG_1,t,nc_1,ns_1,ek_1,ct_1);
+    {37}out(c, senc(secretG,kdf(k_1,nc_1,ns_1)))
+) | (
+    {38}phase 1;
+    {39}out(c, (skD,skG))
+)
+
+-- Query not event(CommitG(pd,pg,t_1,nc_2,ns_2,e,ct_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(CommitG(pd,pg,t_1,nc_2,ns_2,e,ct_2))
+goal reachable: attacker(t_1) -> event(CommitG(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1),encaps(k_2,epk(dk_1))))
+Abbreviations:
+nc_2 = nc[theta = t_1,!1 = @sid]
+ns_2 = ns_1[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+dk_1 = dk[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+k_2 = k[sig = sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]),ns = ns_2,ek = epk(dk_1),theta = t_1,!1 = @sid]
+
+Derivation:
+Abbreviations:
+nc_2 = nc[theta = t_1,!1 = @sid]
+ns_2 = ns_1[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+dk_1 = dk[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+k_2 = k[sig = sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]),ns = ns_2,ek = epk(dk_1),theta = t_1,!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(t_1).
+
+2. The message t_1 that the attacker may have by 1 may be received at input {8}.
+So the message (ClientHello,t_1,spk(skD[]),nc_2) may be sent to the attacker at output {11}.
+attacker((ClientHello,t_1,spk(skD[]),nc_2)).
+
+3. By 2, the attacker may know (ClientHello,t_1,spk(skD[]),nc_2).
+Using the function 4-proj-4-tuple the attacker may obtain nc_2.
+attacker(nc_2).
+
+4. The message spk(skD[]) may be sent to the attacker at output {3}.
+attacker(spk(skD[])).
+
+5. Using the function ClientHello the attacker may obtain ClientHello.
+attacker(ClientHello).
+
+6. By 5, the attacker may know ClientHello.
+By 1, the attacker may know t_1.
+By 4, the attacker may know spk(skD[]).
+By 3, the attacker may know nc_2.
+Using the function 4-tuple the attacker may obtain (ClientHello,t_1,spk(skD[]),nc_2).
+attacker((ClientHello,t_1,spk(skD[]),nc_2)).
+
+7. The message (ClientHello,t_1,spk(skD[]),nc_2) that the attacker may have by 6 may be received at input {24}.
+So the message (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])) may be sent to the attacker at output {31}.
+attacker((ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))).
+
+8. By 7, the attacker may know (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])).
+Using the function 4-proj-4-tuple the attacker may obtain sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]).
+attacker(sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])).
+
+9. By 7, the attacker may know (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])).
+Using the function 3-proj-4-tuple the attacker may obtain ns_2.
+attacker(ns_2).
+
+10. By 7, the attacker may know (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])).
+Using the function 2-proj-4-tuple the attacker may obtain epk(dk_1).
+attacker(epk(dk_1)).
+
+11. Using the function ServerHello the attacker may obtain ServerHello.
+attacker(ServerHello).
+
+12. By 11, the attacker may know ServerHello.
+By 10, the attacker may know epk(dk_1).
+By 9, the attacker may know ns_2.
+By 8, the attacker may know sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]).
+Using the function 4-tuple the attacker may obtain (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])).
+attacker((ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))).
+
+13. The message t_1 that the attacker may have by 1 may be received at input {8}.
+The message (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])) that the attacker may have by 12 may be received at input {12}.
+So the message (KeyExchange,encaps(k_2,epk(dk_1)),sign((encaps(k_2,epk(dk_1)),h(((ClientHello,t_1,spk(skD[]),nc_2),(ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))))),skD[])) may be sent to the attacker at output {19}.
+attacker((KeyExchange,encaps(k_2,epk(dk_1)),sign((encaps(k_2,epk(dk_1)),h(((ClientHello,t_1,spk(skD[]),nc_2),(ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))))),skD[]))).
+
+14. By 13, the attacker may know (KeyExchange,encaps(k_2,epk(dk_1)),sign((encaps(k_2,epk(dk_1)),h(((ClientHello,t_1,spk(skD[]),nc_2),(ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))))),skD[])).
+Using the function 3-proj-3-tuple the attacker may obtain sign((encaps(k_2,epk(dk_1)),h(((ClientHello,t_1,spk(skD[]),nc_2),(ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))))),skD[]).
+attacker(sign((encaps(k_2,epk(dk_1)),h(((ClientHello,t_1,spk(skD[]),nc_2),(ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))))),skD[])).
+
+15. By 13, the attacker may know (KeyExchange,encaps(k_2,epk(dk_1)),sign((encaps(k_2,epk(dk_1)),h(((ClientHello,t_1,spk(skD[]),nc_2),(ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))))),skD[])).
+Using the function 2-proj-3-tuple the attacker may obtain encaps(k_2,epk(dk_1)).
+attacker(encaps(k_2,epk(dk_1))).
+
+16. Using the function KeyExchange the attacker may obtain KeyExchange.
+attacker(KeyExchange).
+
+17. By 16, the attacker may know KeyExchange.
+By 15, the attacker may know encaps(k_2,epk(dk_1)).
+By 14, the attacker may know sign((encaps(k_2,epk(dk_1)),h(((ClientHello,t_1,spk(skD[]),nc_2),(ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))))),skD[]).
+Using the function 3-tuple the attacker may obtain (KeyExchange,encaps(k_2,epk(dk_1)),sign((encaps(k_2,epk(dk_1)),h(((ClientHello,t_1,spk(skD[]),nc_2),(ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))))),skD[])).
+attacker((KeyExchange,encaps(k_2,epk(dk_1)),sign((encaps(k_2,epk(dk_1)),h(((ClientHello,t_1,spk(skD[]),nc_2),(ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))))),skD[]))).
+
+18. The message (ClientHello,t_1,spk(skD[]),nc_2) that the attacker may have by 6 may be received at input {24}.
+The message (KeyExchange,encaps(k_2,epk(dk_1)),sign((encaps(k_2,epk(dk_1)),h(((ClientHello,t_1,spk(skD[]),nc_2),(ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))))),skD[])) that the attacker may have by 17 may be received at input {32}.
+So event CommitG(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1),encaps(k_2,epk(dk_1))) may be executed at {36}.
+event(CommitG(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1),encaps(k_2,epk(dk_1)))).
+
+19. By 18, event(CommitG(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1),encaps(k_2,epk(dk_1)))).
+The goal is reached, represented in the following fact:
+event(CommitG(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1),encaps(k_2,epk(dk_1)))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skD: skey creating skD_2 at {1}
+
+new skG: skey creating skG_2 at {2}
+
+out(c, ~M) with ~M = spk(skD_2) at {3}
+
+out(c, ~M_1) with ~M_1 = spk(skG_2) at {4}
+
+in(c, a) at {8} in copy a_1
+
+new nc: nonce creating nc_3 at {9} in copy a_1
+
+out(c, (~M_2,~M_3,~M_4,~M_5)) with ~M_2 = ClientHello, ~M_3 = a, ~M_4 = spk(skD_2), ~M_5 = nc_3 at {11} in copy a_1
+
+in(c, (ClientHello,a,~M,~M_5)) with ~M = spk(skD_2), ~M_5 = nc_3 at {24} in copy a_2
+
+new ns_1: nonce creating ns_3 at {25} in copy a_2
+
+new dk: dkey creating dk_2 at {26} in copy a_2
+
+event RunningG(spk(skD_2),spk(skG_2),a,nc_3,ns_3,epk(dk_2)) at {30} in copy a_2
+
+out(c, (~M_6,~M_7,~M_8,~M_9)) with ~M_6 = ServerHello, ~M_7 = epk(dk_2), ~M_8 = ns_3, ~M_9 = sign(h((ClientHello,a,spk(skD_2),spk(skG_2),epk(dk_2),nc_3,ns_3)),skG_2) at {31} in copy a_2
+
+in(c, (ServerHello,~M_7,~M_8,~M_9)) with ~M_7 = epk(dk_2), ~M_8 = ns_3, ~M_9 = sign(h((ClientHello,a,spk(skD_2),spk(skG_2),epk(dk_2),nc_3,ns_3)),skG_2) at {12} in copy a_1
+
+new k: key creating k_3 at {14} in copy a_1
+
+event CommitD(spk(skD_2),spk(skG_2),a,nc_3,ns_3,epk(dk_2)) at {17} in copy a_1
+
+event RunningD(spk(skD_2),spk(skG_2),a,nc_3,ns_3,epk(dk_2),encaps(k_3,epk(dk_2))) at {18} in copy a_1
+
+out(c, (~M_10,~M_11,~M_12)) with ~M_10 = KeyExchange, ~M_11 = encaps(k_3,epk(dk_2)), ~M_12 = sign((encaps(k_3,epk(dk_2)),h(((ClientHello,a,spk(skD_2),nc_3),(ServerHello,epk(dk_2),ns_3,sign(h((ClientHello,a,spk(skD_2),spk(skG_2),epk(dk_2),nc_3,ns_3)),skG_2))))),skD_2) at {19} in copy a_1
+
+out(c, ~M_13) with ~M_13 = senc(secretD,kdf(k_3,nc_3,ns_3)) at {20} in copy a_1
+
+in(c, (KeyExchange,~M_11,~M_12)) with ~M_11 = encaps(k_3,epk(dk_2)), ~M_12 = sign((encaps(k_3,epk(dk_2)),h(((ClientHello,a,spk(skD_2),nc_3),(ServerHello,epk(dk_2),ns_3,sign(h((ClientHello,a,spk(skD_2),spk(skG_2),epk(dk_2),nc_3,ns_3)),skG_2))))),skD_2) at {32} in copy a_2
+
+event CommitG(spk(skD_2),spk(skG_2),a,nc_3,ns_3,epk(dk_2),encaps(k_3,epk(dk_2))) at {36} in copy a_2 (goal)
+
+The event CommitG(spk(skD_2),spk(skG_2),a,nc_3,ns_3,epk(dk_2),encaps(k_3,epk(dk_2))) is executed at {36} in copy a_2.
+A trace has been found.
+RESULT not event(CommitG(pd,pg,t_1,nc_2,ns_2,e,ct_2)) is false.
+-- Query not event(CommitD(pd,pg,t_1,nc_2,ns_2,e)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not event(CommitD(pd,pg,t_1,nc_2,ns_2,e))
+goal reachable: attacker(t_1) -> event(CommitD(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1)))
+Abbreviations:
+nc_2 = nc[theta = t_1,!1 = @sid]
+ns_2 = ns_1[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+dk_1 = dk[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+nc_2 = nc[theta = t_1,!1 = @sid]
+ns_2 = ns_1[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+dk_1 = dk[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+
+1. We assume as hypothesis that
+attacker(t_1).
+
+2. The message t_1 that the attacker may have by 1 may be received at input {8}.
+So the message (ClientHello,t_1,spk(skD[]),nc_2) may be sent to the attacker at output {11}.
+attacker((ClientHello,t_1,spk(skD[]),nc_2)).
+
+3. By 2, the attacker may know (ClientHello,t_1,spk(skD[]),nc_2).
+Using the function 4-proj-4-tuple the attacker may obtain nc_2.
+attacker(nc_2).
+
+4. The message spk(skD[]) may be sent to the attacker at output {3}.
+attacker(spk(skD[])).
+
+5. Using the function ClientHello the attacker may obtain ClientHello.
+attacker(ClientHello).
+
+6. By 5, the attacker may know ClientHello.
+By 1, the attacker may know t_1.
+By 4, the attacker may know spk(skD[]).
+By 3, the attacker may know nc_2.
+Using the function 4-tuple the attacker may obtain (ClientHello,t_1,spk(skD[]),nc_2).
+attacker((ClientHello,t_1,spk(skD[]),nc_2)).
+
+7. The message (ClientHello,t_1,spk(skD[]),nc_2) that the attacker may have by 6 may be received at input {24}.
+So the message (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])) may be sent to the attacker at output {31}.
+attacker((ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))).
+
+8. By 7, the attacker may know (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])).
+Using the function 4-proj-4-tuple the attacker may obtain sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]).
+attacker(sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])).
+
+9. By 7, the attacker may know (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])).
+Using the function 3-proj-4-tuple the attacker may obtain ns_2.
+attacker(ns_2).
+
+10. By 7, the attacker may know (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])).
+Using the function 2-proj-4-tuple the attacker may obtain epk(dk_1).
+attacker(epk(dk_1)).
+
+11. Using the function ServerHello the attacker may obtain ServerHello.
+attacker(ServerHello).
+
+12. By 11, the attacker may know ServerHello.
+By 10, the attacker may know epk(dk_1).
+By 9, the attacker may know ns_2.
+By 8, the attacker may know sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]).
+Using the function 4-tuple the attacker may obtain (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])).
+attacker((ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))).
+
+13. The message t_1 that the attacker may have by 1 may be received at input {8}.
+The message (ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[])) that the attacker may have by 12 may be received at input {12}.
+So event CommitD(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1)) may be executed at {17}.
+event(CommitD(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1))).
+
+14. By 13, event(CommitD(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1))).
+The goal is reached, represented in the following fact:
+event(CommitD(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skD: skey creating skD_2 at {1}
+
+new skG: skey creating skG_2 at {2}
+
+out(c, ~M) with ~M = spk(skD_2) at {3}
+
+out(c, ~M_1) with ~M_1 = spk(skG_2) at {4}
+
+in(c, a) at {8} in copy a_1
+
+new nc: nonce creating nc_3 at {9} in copy a_1
+
+out(c, (~M_2,~M_3,~M_4,~M_5)) with ~M_2 = ClientHello, ~M_3 = a, ~M_4 = spk(skD_2), ~M_5 = nc_3 at {11} in copy a_1
+
+in(c, (ClientHello,a,~M,~M_5)) with ~M = spk(skD_2), ~M_5 = nc_3 at {24} in copy a_2
+
+new ns_1: nonce creating ns_3 at {25} in copy a_2
+
+new dk: dkey creating dk_2 at {26} in copy a_2
+
+event RunningG(spk(skD_2),spk(skG_2),a,nc_3,ns_3,epk(dk_2)) at {30} in copy a_2
+
+out(c, (~M_6,~M_7,~M_8,~M_9)) with ~M_6 = ServerHello, ~M_7 = epk(dk_2), ~M_8 = ns_3, ~M_9 = sign(h((ClientHello,a,spk(skD_2),spk(skG_2),epk(dk_2),nc_3,ns_3)),skG_2) at {31} in copy a_2
+
+in(c, (ServerHello,~M_7,~M_8,~M_9)) with ~M_7 = epk(dk_2), ~M_8 = ns_3, ~M_9 = sign(h((ClientHello,a,spk(skD_2),spk(skG_2),epk(dk_2),nc_3,ns_3)),skG_2) at {12} in copy a_1
+
+new k: key creating k_2 at {14} in copy a_1
+
+event CommitD(spk(skD_2),spk(skG_2),a,nc_3,ns_3,epk(dk_2)) at {17} in copy a_1 (goal)
+
+The event CommitD(spk(skD_2),spk(skG_2),a,nc_3,ns_3,epk(dk_2)) is executed at {17} in copy a_1.
+A trace has been found.
+RESULT not event(CommitD(pd,pg,t_1,nc_2,ns_2,e)) is false.
+-- Query not attacker_p1(secretD[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not attacker_p1(secretD[])
+RESULT not attacker_p1(secretD[]) is true.
+-- Query not attacker_p1(secretG[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query not attacker_p1(secretG[])
+RESULT not attacker_p1(secretG[]) is true.
+-- Query inj-event(CommitG(pd,pg,t_1,nc_2,ns_2,e,ct_2)) ==> inj-event(RunningD(pd,pg,t_1,nc_2,ns_2,e,ct_2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query inj-event(CommitG(pd,pg,t_1,nc_2,ns_2,e,ct_2)) ==> inj-event(RunningD(pd,pg,t_1,nc_2,ns_2,e,ct_2))
+goal reachable: b-inj-event(RunningD(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1),encaps(k_2,epk(dk_1))),@occ18_1) && attacker(t_1) -> inj-event(CommitG(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1),encaps(k_2,epk(dk_1))),@occ36_1)
+The 1st hypothesis occurs strictly before the conclusion.
+The 2nd hypothesis occurs before the conclusion.
+Abbreviations:
+nc_2 = nc[theta = t_1,!1 = @sid]
+ns_2 = ns_1[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+dk_1 = dk[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+k_2 = k[sig = sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]),ns = ns_2,ek = epk(dk_1),theta = t_1,!1 = @sid]
+@occ36_1 = @occ36[sigd = sign((encaps(k_2,epk(dk_1)),h(((ClientHello,t_1,spk(skD[]),nc_2),(ServerHello,epk(dk_1),ns_2,sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]))))),skD[]),ct_1 = encaps(k_2,epk(dk_1)),nc_1 = nc_2,t = t_1,!1 = @sid_1]
+@occ18_1 = @occ18[sig = sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]),ns = ns_2,ek = epk(dk_1),theta = t_1,!1 = @sid]
+RESULT inj-event(CommitG(pd,pg,t_1,nc_2,ns_2,e,ct_2)) ==> inj-event(RunningD(pd,pg,t_1,nc_2,ns_2,e,ct_2)) is true.
+-- Query inj-event(CommitD(pd,pg,t_1,nc_2,ns_2,e)) ==> inj-event(RunningG(pd,pg,t_1,nc_2,ns_2,e)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+Starting query inj-event(CommitD(pd,pg,t_1,nc_2,ns_2,e)) ==> inj-event(RunningG(pd,pg,t_1,nc_2,ns_2,e))
+goal reachable: b-inj-event(RunningG(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1)),@occ30_1) && attacker(t_1) -> inj-event(CommitD(spk(skD[]),spk(skG[]),t_1,nc_2,ns_2,epk(dk_1)),@occ17_1)
+The 1st hypothesis occurs strictly before the conclusion.
+The 2nd hypothesis occurs before the conclusion.
+Abbreviations:
+nc_2 = nc[theta = t_1,!1 = @sid]
+ns_2 = ns_1[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+dk_1 = dk[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+@occ17_1 = @occ17[sig = sign(h((ClientHello,t_1,spk(skD[]),spk(skG[]),epk(dk_1),nc_2,ns_2)),skG[]),ns = ns_2,ek = epk(dk_1),theta = t_1,!1 = @sid]
+@occ30_1 = @occ30[nc_1 = nc_2,t = t_1,!1 = @sid_1]
+RESULT inj-event(CommitD(pd,pg,t_1,nc_2,ns_2,e)) ==> inj-event(RunningG(pd,pg,t_1,nc_2,ns_2,e)) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not event(CommitG(pd,pg,t_1,nc_2,ns_2,e,ct_2)) is false.
+
+Query not event(CommitD(pd,pg,t_1,nc_2,ns_2,e)) is false.
+
+Query not attacker_p1(secretD[]) is true.
+
+Query not attacker_p1(secretG[]) is true.
+
+Query inj-event(CommitG(pd,pg,t_1,nc_2,ns_2,e,ct_2)) ==> inj-event(RunningD(pd,pg,t_1,nc_2,ns_2,e,ct_2)) is true.
+
+Query inj-event(CommitD(pd,pg,t_1,nc_2,ns_2,e)) ==> inj-event(RunningG(pd,pg,t_1,nc_2,ns_2,e)) is true.
+
+--------------------------------------------------------------
+

@@ -1,0 +1,17 @@
+profile,method,size_B,reduction_pct,bytes_above_floor,notes
+toy,Full DER (real signed certificate),5498,0.0,237,"no dictionary, no reference"
+toy,Positional delta (this work),5367,2.38,106,issuer certificate as reference
+toy,Cross-position delta (this work),5334,2.98,73,issuer certificate as reference
+toy,"RFC 8879 Zstandard, generic",5422,1.38,161,"level 22, no dictionary"
+toy,"RFC 8879 Zstandard, issuer certificate as raw dictionary",5337,2.93,76,"level 22, issuer certificate as raw-content dictionary"
+toy,"RFC 8879 Zstandard, trained dictionary",5295,3.69,34,"level 22, 114688 B dictionary trained on 50 certificates"
+toy,C509-style CBOR re-encoding,5348,2.73,87,"integer identifiers, no reference"
+toy,Cross-position delta + Zstandard,5344,2.8,83,delta stream then level 22
+realistic,Full DER (real signed certificate),5711,0.0,450,"no dictionary, no reference"
+realistic,Positional delta (this work),5530,3.17,269,issuer certificate as reference
+realistic,Cross-position delta (this work),5456,4.47,195,issuer certificate as reference
+realistic,"RFC 8879 Zstandard, generic",5603,1.89,342,"level 22, no dictionary"
+realistic,"RFC 8879 Zstandard, issuer certificate as raw dictionary",5433,4.87,172,"level 22, issuer certificate as raw-content dictionary"
+realistic,"RFC 8879 Zstandard, trained dictionary",5364,6.08,103,"level 22, 114688 B dictionary trained on 50 certificates"
+realistic,C509-style CBOR re-encoding,5547,2.87,286,"integer identifiers, no reference"
+realistic,Cross-position delta + Zstandard,5466,4.29,205,delta stream then level 22

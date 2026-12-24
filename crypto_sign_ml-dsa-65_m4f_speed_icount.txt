@@ -1,0 +1,9 @@
+==========================
+keypair cycles:
+56466
+sign cycles:
+64350
+verify cycles:
+53825
++
+#

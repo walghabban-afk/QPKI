@@ -1,0 +1,13 @@
+profile,method,n_certificates,mean_reduction_pct,std_pct,min_pct,max_pct
+toy,Positional delta (this work),50,2.38268,0.0,2.383,2.383
+toy,Cross-position delta (this work),50,2.9829,0.0,2.983,2.983
+toy,"RFC 8879 Zstandard, generic",50,1.50055,0.1161,1.255,1.71
+toy,"RFC 8879 Zstandard, issuer certificate as raw dictionary",50,3.03747,0.11248,2.801,3.238
+toy,"RFC 8879 Zstandard, trained dictionary",50,3.88469,0.11539,3.638,4.074
+toy,C509-style CBOR re-encoding,50,2.72826,0.0,2.728,2.728
+realistic,Positional delta (this work),50,3.16932,0.0,3.169,3.169
+realistic,Cross-position delta (this work),50,4.46507,0.0,4.465,4.465
+realistic,"RFC 8879 Zstandard, generic",50,1.90124,0.10044,1.733,2.084
+realistic,"RFC 8879 Zstandard, issuer certificate as raw dictionary",50,4.87936,0.10035,4.71,5.06
+realistic,"RFC 8879 Zstandard, trained dictionary",50,6.32534,0.10503,6.146,6.514
+realistic,C509-style CBOR re-encoding,50,2.87165,0.0,2.872,2.872

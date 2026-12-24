@@ -1,0 +1,13 @@
+profile,certificate,subject_alg,issuer_alg,full_der_B,positional_delta_B,cross_position_delta_B,floor_B,positional_reduction_pct,cross_position_reduction_pct
+toy,root,ML-DSA-87,ML-DSA-87,7452,7452,7452,7219,0.0,0.0
+toy,inter,ML-DSA-65,ML-DSA-87,6815,6639,6639,6579,2.58,2.58
+toy,dev65,ML-DSA-65,ML-DSA-65,5498,5367,5334,5261,2.38,2.98
+toy,dev44,ML-DSA-44,ML-DSA-65,4858,4738,4705,4621,2.47,3.15
+toy,chain_dev65,-,-,19765,19458,19425,19059,1.55,1.72
+toy,chain_dev44,-,-,19125,18829,18796,18419,1.55,1.72
+realistic,root,ML-DSA-87,ML-DSA-87,7603,7603,7603,7219,0.0,0.0
+realistic,inter,ML-DSA-65,ML-DSA-87,6999,6762,6743,6579,3.39,3.66
+realistic,dev65,ML-DSA-65,ML-DSA-65,5711,5530,5456,5261,3.17,4.47
+realistic,dev44,ML-DSA-44,ML-DSA-65,5071,4901,4827,4621,3.35,4.81
+realistic,chain_dev65,-,-,20313,19895,19802,19059,2.06,2.52
+realistic,chain_dev44,-,-,19673,19266,19173,18419,2.07,2.54

@@ -1,0 +1,4 @@
+radio_mW,weighted_mJ,fixed512_mJ,fixed768_mJ,fixed1024_mJ,saving_vs_fixed768_pct,saving_vs_fixed1024_pct,false_threat_overhead_vs_weighted_pct,false_threat_overhead_vs_512_pct,daily_weighted_mJ,daily_all_1024_mJ
+30,31.488,30.334,31.556,33.132,0.215,4.962,5.221,9.225,3148.768,3313.173
+45,39.142,37.633,39.232,41.271,0.229,5.157,5.438,9.665,3914.222,4127.061
+60,46.797,44.933,46.909,49.409,0.239,5.288,5.583,9.962,4679.676,4940.949

@@ -1,0 +1,14 @@
+summary of summaries:
+
+analyzed: formal/qpki_handshake.spthy
+
+  processing time: 1.83s
+  
+  executable (exists-trace): verified (12 steps)
+  session_key_secrecy_device (all-traces): verified (9 steps)
+  session_key_secrecy_gateway (all-traces): verified (9 steps)
+  injective_agreement_gateway_on_device (all-traces): verified (11 steps)
+  injective_agreement_device_on_gateway (all-traces): verified (11 steps)
+  theta_agreement (all-traces): verified (7 steps)
+
+==============================================================================

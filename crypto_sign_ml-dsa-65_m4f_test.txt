@@ -1,0 +1,302 @@
+==========================
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did verify correctly!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+crypto_sign_keypair DONE.
+
+crypto_sign_keypair DONE.
+
+crypto_sign DONE.
+
+OK Signature did not verify correctly under wrong public key!
+
+crypto_sign_open DONE.
+
++
+#

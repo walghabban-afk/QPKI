@@ -1,0 +1,4 @@
+radio_mW,daily_mJ_handshakes_only,floor_day_handshakes_only,depletion_day_handshakes_only,daily_mJ_with_beacons,floor_day_with_beacons,depletion_day_with_beacons
+30,3148.8,508,635,3522.6,454,567
+45,3914.2,408,510,4373.6,365,457
+60,4679.7,341,427,5224.6,306,382

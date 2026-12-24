@@ -1,0 +1,7 @@
+dilithium-py==1.5.1
+kyber-py==1.2.0
+pycryptodome
+zstandard==0.26.0
+cbor2
+numpy
+matplotlib

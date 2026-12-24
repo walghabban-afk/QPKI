@@ -1,0 +1,20 @@
+make: 'elf/crypto_kem_ml-kem-512_m4fspeed_test.elf' is up to date.
+make: 'elf/crypto_kem_ml-kem-512_m4fspeed_stack.elf' is up to date.
+make: 'elf/crypto_kem_ml-kem-512_m4fspeed_speed.elf' is up to date.
+make: 'elf/crypto_kem_ml-kem-512_m4fspeed_testvectors.elf' is up to date.
+make: 'elf/crypto_kem_ml-kem-768_m4fspeed_test.elf' is up to date.
+make: 'elf/crypto_kem_ml-kem-768_m4fspeed_stack.elf' is up to date.
+make: 'elf/crypto_kem_ml-kem-768_m4fspeed_speed.elf' is up to date.
+make: 'elf/crypto_kem_ml-kem-768_m4fspeed_testvectors.elf' is up to date.
+make: 'elf/crypto_kem_ml-kem-1024_m4fspeed_test.elf' is up to date.
+make: 'elf/crypto_kem_ml-kem-1024_m4fspeed_stack.elf' is up to date.
+make: 'elf/crypto_kem_ml-kem-1024_m4fspeed_speed.elf' is up to date.
+make: 'elf/crypto_kem_ml-kem-1024_m4fspeed_testvectors.elf' is up to date.
+make: 'elf/crypto_sign_ml-dsa-65_m4f_test.elf' is up to date.
+make: 'elf/crypto_sign_ml-dsa-65_m4f_stack.elf' is up to date.
+make: 'elf/crypto_sign_ml-dsa-65_m4f_speed.elf' is up to date.
+make: 'elf/crypto_sign_ml-dsa-65_m4f_testvectors.elf' is up to date.
+  CC      elf/mupq_pqclean_crypto_kem_ml-kem-512_clean_testvectors.elf
+  CC      elf/mupq_pqclean_crypto_kem_ml-kem-768_clean_testvectors.elf
+  CC      elf/mupq_pqclean_crypto_kem_ml-kem-1024_clean_testvectors.elf
+  CC      elf/mupq_pqclean_crypto_sign_ml-dsa-65_clean_testvectors.elf

@@ -1,0 +1,528 @@
+theory QPKI_SmartHome_Handshake begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, h/1, kdf/3, pair/2, pk/1, sign/2,
+           snd/1, true/0, verify/3
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+
+
+
+
+
+
+
+
+
+
+rule (modulo E) Register_Key:
+   [ Fr( ~ltk ) ]
+  -->
+   [ !Ltk( $A, ~ltk ), !Pk( $A, pk(~ltk) ), Out( pk(~ltk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Ltk:
+   [ !Ltk( A, ltk ) ] --[ LtkReveal( A ) ]-> [ Out( ltk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Device_1:
+   [ Fr( ~nc ), !Ltk( $D, ltkD ) ]
+  --[ DeviceStart( $D, $G, $theta, ~nc ) ]->
+   [
+   Out( <'ClientHello', $theta, $D, ~nc> ),
+   St_Device_1( $D, $G, $theta, ~nc, ltkD )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Gateway_1:
+   [
+   In( <'ClientHello', theta, D, nc> ), Fr( ~ns ), Fr( ~dk ),
+   !Ltk( $G, ltkG ), !Pk( D, pkD )
+   ]
+  --[ RunningG( $G, D, <theta, nc, ~ns, pk(~dk)> ) ]->
+   [
+   Out( <'ServerHello', pk(~dk), ~ns, 
+         sign(h(<'ClientHello', theta, D, $G, pk(~dk), nc, ~ns>), ltkG)>
+   ),
+   St_Gateway_1( $G, D, theta, nc, ~ns, ~dk, pkD )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Device_2:
+   [
+   St_Device_1( D, G, theta, nc, ltkD ), In( <'ServerHello', ek, ns, sig> ),
+   !Pk( G, pkG ), Fr( ~k )
+   ]
+  --[
+  Eq( verify(sig, h(<'ClientHello', theta, D, G, ek, nc, ns>), pkG), true
+  ),
+  CommitD( D, G, <theta, nc, ns, ek> ),
+  RunningD( D, G, <theta, nc, ns, ek, aenc(~k, ek)> ),
+  SessKeyD( D, G, kdf(~k, nc, ns) )
+  ]->
+   [
+   Out( <'KeyExchange', aenc(~k, ek), 
+         sign(<aenc(~k, ek), 
+               h(<<'ClientHello', theta, D, nc>, 'ServerHello', ek, ns, sig>)>,
+              ltkD)
+        >
+   )
+   ]
+
+  /*
+  rule (modulo AC) Device_2:
+     [
+     St_Device_1( D, G, theta, nc, ltkD ), In( <'ServerHello', ek, ns, sig> ),
+     !Pk( G, pkG ), Fr( ~k )
+     ]
+    --[
+    Eq( z, true ), CommitD( D, G, <theta, nc, ns, ek> ),
+    RunningD( D, G, <theta, nc, ns, ek, aenc(~k, ek)> ),
+    SessKeyD( D, G, kdf(~k, nc, ns) )
+    ]->
+     [
+     Out( <'KeyExchange', aenc(~k, ek), 
+           sign(<aenc(~k, ek), 
+                 h(<<'ClientHello', theta, D, nc>, 'ServerHello', ek, ns, sig>)>,
+                ltkD)
+          >
+     )
+     ]
+    variants (modulo AC)
+    1. D     = D.24
+       G     = G.25
+       ek    = ek.26
+       nc    = nc.28
+       ns    = ns.29
+       pkG   = pkG.30
+       sig   = sig.31
+       theta = theta.32
+       z     = verify(sig.31,
+                      h(<'ClientHello', theta.32, D.24, G.25, ek.26, nc.28, ns.29>), pkG.30)
+    
+    2. D     = D.48
+       G     = G.49
+       ek    = ek.50
+       nc    = nc.52
+       ns    = ns.53
+       pkG   = pk(x.93)
+       sig   = sign(h(<'ClientHello', theta.56, D.48, G.49, ek.50, nc.52, ns.53
+                      >),
+                    x.93)
+       theta = theta.56
+       z     = true
+  */
+
+rule (modulo E) Gateway_2:
+   [
+   St_Gateway_1( G, D, theta, nc, ~ns, ~dk, pkD ),
+   In( <'KeyExchange', aenc(k, pk(~dk)), sigd> ), !Ltk( G, ltkG )
+   ]
+  --[
+  Eq( verify(sigd,
+             <aenc(k, pk(~dk)), 
+              h(<<'ClientHello', theta, D, nc>, 'ServerHello', pk(~dk), ~ns, 
+                 sign(h(<'ClientHello', theta, D, G, pk(~dk), nc, ~ns>), ltkG)>)
+             >,
+             pkD),
+      true
+  ),
+  CommitG( G, D, <theta, nc, ~ns, pk(~dk), aenc(k, pk(~dk))> ),
+  SessKeyG( G, D, kdf(k, nc, ~ns) )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Gateway_2:
+     [
+     St_Gateway_1( G, D, theta, nc, ~ns, ~dk, pkD ),
+     In( <'KeyExchange', aenc(k, pk(~dk)), sigd> ), !Ltk( G, ltkG )
+     ]
+    --[
+    Eq( z, true ),
+    CommitG( G, D, <theta, nc, ~ns, pk(~dk), aenc(k, pk(~dk))> ),
+    SessKeyG( G, D, kdf(k, nc, ~ns) )
+    ]->
+     [ ]
+    variants (modulo AC)
+    1. ~dk   = ~dk.14
+       ~ns   = ~ns.15
+       D     = D.16
+       G     = G.17
+       k     = k.18
+       ltkG  = ltkG.19
+       nc    = nc.20
+       pkD   = pkD.21
+       sigd  = sigd.22
+       theta = theta.23
+       z     = verify(sigd.22,
+                      <aenc(k.18, pk(~dk.14)), 
+                       h(<<'ClientHello', theta.23, D.16, nc.20>, 'ServerHello', pk(~dk.14), 
+                          ~ns.15, 
+                          sign(h(<'ClientHello', theta.23, D.16, G.17, pk(~dk.14), nc.20, ~ns.15>),
+                               ltkG.19)
+                         >)
+                      >,
+                      pkD.21)
+    
+    2. ~dk   = ~dk.22
+       ~ns   = ~ns.23
+       D     = D.24
+       G     = G.25
+       k     = k.26
+       ltkG  = ltkG.27
+       nc    = nc.28
+       pkD   = pk(x.41)
+       sigd  = sign(<aenc(k.26, pk(~dk.22)), 
+                     h(<<'ClientHello', theta.31, D.24, nc.28>, 'ServerHello', pk(~dk.22), 
+                        ~ns.23, 
+                        sign(h(<'ClientHello', theta.31, D.24, G.25, pk(~dk.22), nc.28, ~ns.23>),
+                             ltkG.27)
+                       >)
+                    >,
+                    x.41)
+       theta = theta.31
+       z     = true
+  */
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+lemma executable:
+  exists-trace
+  "∃ D G t key #i #j.
+    (((CommitG( G, D, t ) @ #i) ∧ (SessKeyD( D, G, key ) @ #j)) ∧
+     (SessKeyG( G, D, key ) @ #i)) ∧
+    (¬(∃ A #r. LtkReveal( A ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ D G t key #i #j.
+  (CommitG( G, D, t ) @ #i) ∧
+  (SessKeyD( D, G, key ) @ #j) ∧
+  (SessKeyG( G, D, key ) @ #i)
+ ∧
+  ∀ A #r. (LtkReveal( A ) @ #r) ⇒ ⊥"
+*/
+simplify
+solve( St_Gateway_1( G, D, theta, nc, ~ns, ~dk, pk(x) ) ▶₀ #i )
+  case Gateway_1
+  solve( !Ltk( $G, ltkG ) ▶₂ #i )
+    case Register_Key
+    solve( St_Device_1( $A, $G, theta.1, nc, ltkD ) ▶₀ #j )
+      case Device_1
+      solve( !Pk( $G, pk(x) ) ▶₂ #j )
+        case Register_Key
+        solve( !KU( sign(<aenc(~k, pk(~dk)), 
+                          h(<<'ClientHello', theta, $A, ~nc>, 'ServerHello', pk(~dk), ~ns, 
+                             sign(h(<'ClientHello', theta, $A, $G, pk(~dk), ~nc, ~ns>), ~ltk.1)>)
+                         >,
+                         ~ltk)
+               ) @ #vk.4 )
+          case Device_2
+          solve( !KU( sign(h(<'ClientHello', $theta, $A, $G, pk(~dk), ~nc, ~ns>),
+                           ~ltk.1)
+                 ) @ #vk.11 )
+            case Gateway_1
+            solve( !KU( ~ns ) @ #vk.11 )
+              case Gateway_1
+              solve( !KU( ~nc ) @ #vk.18 )
+                case Device_1
+                solve( !KU( aenc(~k, pk(~dk)) ) @ #vk.10 )
+                  case Device_2
+                  solve( !KU( pk(~dk) ) @ #vk.15 )
+                    case Gateway_1
+                    SOLVED // trace found
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma session_key_secrecy_device:
+  all-traces
+  "∀ D G key #i.
+    ((SessKeyD( D, G, key ) @ #i) ∧
+     (¬(∃ #r. (LtkReveal( G ) @ #r) ∧ (#r < #i)))) ⇒
+    (¬(∃ #j. K( key ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ D G key #i.
+  (SessKeyD( D, G, key ) @ #i)
+ ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ¬(#r < #i)) ∧ (∃ #j. (K( key ) @ #j))"
+*/
+simplify
+solve( St_Device_1( D, G, theta, nc, ltkD ) ▶₀ #i )
+  case Device_1
+  solve( !Pk( $G, pk(x) ) ▶₂ #i )
+    case Register_Key
+    solve( !KU( kdf(~k, ~nc, ns) ) @ #vk.7 )
+      case c_kdf
+      solve( !KU( ~k ) @ #vk.8 )
+        case Device_2
+        solve( !KU( sign(h(<'ClientHello', $theta, $D, $G, pk(x), ~nc, ns>),
+                         ~ltk.1)
+               ) @ #vk.8 )
+          case Gateway_1
+          by solve( !KU( ~dk ) @ #vk.11 )
+        next
+          case c_sign
+          solve( !KU( ~ltk.1 ) @ #vk.12 )
+            case Reveal_Ltk
+            by contradiction /* from formulas */
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma session_key_secrecy_gateway:
+  all-traces
+  "∀ G D key #i.
+    ((SessKeyG( G, D, key ) @ #i) ∧
+     (¬(∃ #r. (LtkReveal( D ) @ #r) ∧ (#r < #i)))) ⇒
+    (¬(∃ #j. K( key ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G D key #i.
+  (SessKeyG( G, D, key ) @ #i)
+ ∧
+  (∀ #r. (LtkReveal( D ) @ #r) ⇒ ¬(#r < #i)) ∧ (∃ #j. (K( key ) @ #j))"
+*/
+simplify
+solve( St_Gateway_1( G, D, theta, nc, ~ns, ~dk, pk(x) ) ▶₀ #i )
+  case Gateway_1
+  solve( !Ltk( $G, ltkG ) ▶₂ #i )
+    case Register_Key
+    solve( !KU( kdf(k, nc, ~ns) ) @ #vk.5 )
+      case c_kdf
+      solve( !KU( sign(<aenc(k, pk(~dk)), 
+                        h(<<'ClientHello', theta, $A, nc>, 'ServerHello', pk(~dk), ~ns, 
+                           sign(h(<'ClientHello', theta, $A, $G, pk(~dk), nc, ~ns>), ~ltk.1)>)
+                       >,
+                       ~ltk)
+             ) @ #vk.5 )
+        case Device_2
+        solve( !KU( ~k ) @ #vk.13 )
+          case Device_2
+          by solve( !KU( ~dk ) @ #vk.21 )
+        qed
+      next
+        case c_sign
+        solve( !KU( ~ltk ) @ #vk.16 )
+          case Reveal_Ltk
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma injective_agreement_gateway_on_device:
+  all-traces
+  "∀ G D t #i.
+    ((CommitG( G, D, t ) @ #i) ∧
+     (¬(∃ #r. (LtkReveal( D ) @ #r) ∧ (#r < #i)))) ⇒
+    (∃ #j.
+      ((RunningD( D, G, t ) @ #j) ∧ (#j < #i)) ∧
+      (¬(∃ G2 D2 #i2. (CommitG( G2, D2, t ) @ #i2) ∧ (¬(#i2 = #i)))))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G D t #i.
+  (CommitG( G, D, t ) @ #i)
+ ∧
+  (∀ #r. (LtkReveal( D ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #j.
+    (RunningD( D, G, t ) @ #j)
+   ⇒
+    ((¬(#j < #i)) ∨
+     (∃ G2 D2 #i2. (CommitG( G2, D2, t ) @ #i2) ∧ ¬(#i2 = #i))))"
+*/
+simplify
+solve( St_Gateway_1( G, D, theta, nc, ~ns, ~dk, pk(x) ) ▶₀ #i )
+  case Gateway_1
+  solve( !Ltk( $G, ltkG ) ▶₂ #i )
+    case Register_Key
+    solve( !KU( sign(<aenc(k, pk(~dk)), 
+                      h(<<'ClientHello', theta, $A, nc>, 'ServerHello', pk(~dk), ~ns, 
+                         sign(h(<'ClientHello', theta, $A, $G, pk(~dk), nc, ~ns>), ~ltk.1)>)
+                     >,
+                     ~ltk)
+           ) @ #vk.4 )
+      case Device_2
+      solve( (#i2 < #i)  ∥ (#i < #i2) )
+        case case_1
+        solve( St_Gateway_1( G2, D2, $theta, ~nc, ~ns, ~dk, pk(x) ) ▶₀ #i2 )
+          case Gateway_1
+          by contradiction /* cyclic */
+        qed
+      next
+        case case_2
+        solve( St_Gateway_1( G2, D2, $theta, ~nc, ~ns, ~dk, pk(x) ) ▶₀ #i2 )
+          case Gateway_1
+          by contradiction /* cyclic */
+        qed
+      qed
+    next
+      case c_sign
+      solve( !KU( ~ltk ) @ #vk.13 )
+        case Reveal_Ltk
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma injective_agreement_device_on_gateway:
+  all-traces
+  "∀ D G t #i.
+    ((CommitD( D, G, t ) @ #i) ∧
+     (¬(∃ #r. (LtkReveal( G ) @ #r) ∧ (#r < #i)))) ⇒
+    (∃ #j.
+      ((RunningG( G, D, t ) @ #j) ∧ (#j < #i)) ∧
+      (¬(∃ D2 G2 #i2. (CommitD( D2, G2, t ) @ #i2) ∧ (¬(#i2 = #i)))))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ D G t #i.
+  (CommitD( D, G, t ) @ #i)
+ ∧
+  (∀ #r. (LtkReveal( G ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #j.
+    (RunningG( G, D, t ) @ #j)
+   ⇒
+    ((¬(#j < #i)) ∨
+     (∃ D2 G2 #i2. (CommitD( D2, G2, t ) @ #i2) ∧ ¬(#i2 = #i))))"
+*/
+simplify
+solve( St_Device_1( D, G, theta, nc, ltkD ) ▶₀ #i )
+  case Device_1
+  solve( !Pk( $G, pk(x) ) ▶₂ #i )
+    case Register_Key
+    solve( !KU( sign(h(<'ClientHello', $theta, $D, $G, ek, ~nc, ns>), ~ltk.1)
+           ) @ #vk.6 )
+      case Gateway_1
+      solve( (#i2 < #i)  ∥ (#i < #i2) )
+        case case_1
+        solve( St_Device_1( D2, G2, $theta, ~nc, ltkD ) ▶₀ #i2 )
+          case Device_1
+          by contradiction /* cyclic */
+        qed
+      next
+        case case_2
+        solve( St_Device_1( D2, G2, $theta, ~nc, ltkD ) ▶₀ #i2 )
+          case Device_1
+          by contradiction /* cyclic */
+        qed
+      qed
+    next
+      case c_sign
+      solve( !KU( ~ltk.1 ) @ #vk.8 )
+        case Reveal_Ltk
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+lemma theta_agreement:
+  all-traces
+  "∀ G D theta nc ns ek ct #i.
+    ((CommitG( G, D, <theta, nc, ns, ek, ct> ) @ #i) ∧
+     (¬(∃ #r. (LtkReveal( D ) @ #r) ∧ (#r < #i)))) ⇒
+    (∃ #j. (DeviceStart( D, G, theta, nc ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ G D theta nc ns ek ct #i.
+  (CommitG( G, D, <theta, nc, ns, ek, ct> ) @ #i)
+ ∧
+  (∀ #r. (LtkReveal( D ) @ #r) ⇒ ¬(#r < #i)) ∧
+  (∀ #j. (DeviceStart( D, G, theta, nc ) @ #j) ⇒ ¬(#j < #i))"
+*/
+simplify
+solve( St_Gateway_1( G, D, theta, nc, ~ns, ~dk, pk(x) ) ▶₀ #i )
+  case Gateway_1
+  solve( !Ltk( $G, ltkG ) ▶₂ #i )
+    case Register_Key
+    solve( !KU( sign(<aenc(k, pk(~dk)), 
+                      h(<<'ClientHello', theta, $A, nc>, 'ServerHello', pk(~dk), ~ns, 
+                         sign(h(<'ClientHello', theta, $A, $G, pk(~dk), nc, ~ns>), ~ltk.1)>)
+                     >,
+                     ~ltk)
+           ) @ #vk.4 )
+      case Device_2
+      by contradiction /* from formulas */
+    next
+      case c_sign
+      solve( !KU( ~ltk ) @ #vk.13 )
+        case Reveal_Ltk
+        by contradiction /* from formulas */
+      qed
+    qed
+  qed
+qed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.10.0
+Maude version 3.5
+Git revision: cb62c305f8c8b8c1e664152aa33c95b7b8d5ef32, branch: master
+Compiled at: 2024-10-30 11:11:02.432289291 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: formal/qpki_handshake.spthy
+
+  processing time: 1.83s
+  
+  executable (exists-trace): verified (12 steps)
+  session_key_secrecy_device (all-traces): verified (9 steps)
+  session_key_secrecy_gateway (all-traces): verified (9 steps)
+  injective_agreement_gateway_on_device (all-traces): verified (11 steps)
+  injective_agreement_device_on_gateway (all-traces): verified (11 steps)
+  theta_agreement (all-traces): verified (7 steps)
+
+==============================================================================

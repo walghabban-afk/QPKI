@@ -1,0 +1,13 @@
+component,pqm4_cycles,ms_at_168MHz,mJ_at_293.7mW
+ML-KEM-768 Encaps (device),658754,3.92,1.152
+ML-DSA-65 Verify (device),2415944,14.38,4.224
+"ML-DSA-65 Sign, mean (device)",6193171,36.86,10.827
+"ML-DSA-65 Sign, minimum",2918295,17.37,5.102
+"ML-DSA-65 Sign, maximum",26008621,154.81,45.469
+ML-KEM-768 KeyGen (gateway),642096,3.82,1.123
+ML-KEM-768 Decaps (gateway),707827,4.21,1.237
+"Device total, mean signing",,55.17,16.202
+"Device total, fastest signing",,35.67,10.477
+"Device total, slowest signing",,173.11,50.844
+Air time (three messages),,511.8,
+Device computation + air time,,566.9,

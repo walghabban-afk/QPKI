@@ -1,0 +1,4 @@
+theta,keygen_gateway_mJ,encaps_mJ,verify_mJ,sign_mJ,device_comp_mJ,device_comp_ms,wire_B,air_time_ms,radio_mJ_30mW,radio_mJ_45mW,radio_mJ_60mW,device_total_mJ_30mW,device_total_mJ_45mW,device_total_mJ_60mW
+ML-KEM-512,0.686,0.683,4.224,10.827,15.73,53.57,13678,486.7,14.6,21.9,29.2,30.33,37.63,44.93
+ML-KEM-768,1.123,1.152,4.224,10.827,16.2,55.17,14382,511.8,15.35,23.03,30.71,31.56,39.23,46.91
+ML-KEM-1024,1.781,1.803,4.224,10.827,16.85,57.38,15246,542.6,16.28,24.42,32.56,33.13,41.27,49.41

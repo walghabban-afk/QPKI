@@ -1,0 +1,13 @@
+scheme,operation,stack_B_emulated,stack_B_pqm4_published,stack_matches,instructions_emulated_approx,cycles_pqm4_published_(mean;_sign:_min),cycles_per_instruction,functional_checks_passed,functional_errors,optimised_vs_reference_testvectors
+ML-KEM-512,keygen,4372,4372,yes,352960,392423,1.11,10,0,identical
+ML-KEM-512,encaps,5436,5436,yes,350160,390881,1.12,10,0,identical
+ML-KEM-512,decaps,5412,5412,yes,376400,428167,1.14,10,0,identical
+ML-KEM-768,keygen,5396,5396,yes,569200,642096,1.13,10,0,identical
+ML-KEM-768,encaps,6468,6468,yes,583360,658754,1.13,10,0,identical
+ML-KEM-768,decaps,6452,6452,yes,618960,707827,1.14,10,0,identical
+ML-KEM-1024,keygen,6436,6436,yes,899640,1018976,1.13,10,0,identical
+ML-KEM-1024,encaps,7500,7500,yes,909720,1031565,1.13,10,0,identical
+ML-KEM-1024,decaps,7484,7484,yes,956440,1094008,1.14,10,0,identical
+ML-DSA-65,keygen,60824,60824,yes,2258640,2516006,1.11,30,0,identical
+ML-DSA-65,sign,68872,68872,yes,2574000,2918295,1.13,30,0,identical
+ML-DSA-65,verify,9888,9888,yes,2153000,2415944,1.12,30,0,identical

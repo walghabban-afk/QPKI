@@ -1,0 +1,11 @@
+manipulation,runs,rejected
+theta* downgrade in transit (768 -> 512),20,20
+theta* below gateway policy floor,20,20
+ephemeral ML-KEM key substitution,20,20
+gateway signature under non-pinned key,20,20
+replayed ServerHello,20,20
+replayed ClientHello (nonce reuse),20,20
+replayed KeyExchange,20,20
+ciphertext bit flip,20,20
+delta-certificate bit flip,20,20
+certificate from rogue issuer,3,3

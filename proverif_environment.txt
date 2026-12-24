@@ -1,0 +1,2 @@
+ProVerif 2.05, built with OCaml 4.14.1 from the official source archive (sha256 4871f53c32ab4a04669a060c4886ba5d9080496963fb980a9a62d2c429ceabc4)
+command: proverif formal/qpki_handshake.pv

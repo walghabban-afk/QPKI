@@ -1,0 +1,9 @@
+variant,cert_wire_B,device_comp_mJ,air_time_ms,total_mJ_30mW,total_mJ_45mW,total_mJ_60mW
+"Fixed ML-KEM-768 + ML-DSA-65, no compression",5711,16.2,520.8,31.83,39.64,47.45
+Positional delta (this work),5530,16.2,514.4,31.64,39.35,47.07
+Cross-position delta (this work),5456,16.2,511.8,31.56,39.23,46.91
+"RFC 8879 Zstandard, generic",5603,16.2,517.1,31.71,39.47,47.23
+"RFC 8879 Zstandard, issuer certificate as raw dictionary",5433,16.2,511.0,31.53,39.2,46.86
+"RFC 8879 Zstandard, trained dictionary",5364,16.2,508.5,31.46,39.09,46.71
+C509-style CBOR re-encoding,5547,16.2,515.0,31.65,39.38,47.1
+Cross-position delta + Zstandard,5466,16.2,512.1,31.57,39.25,46.93

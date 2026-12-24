@@ -1,0 +1,8 @@
+operation,benchmarks_csv_cycles,reproduced_run_cycles,difference_pct
+kem:ML-KEM-512:encaps,390881,390121,-0.19
+kem:ML-KEM-768:encaps,658754,655155,-0.55
+kem:ML-KEM-1024:encaps,1031565,1029420,-0.21
+dsa:ML-DSA-65:verify,2415944,2415782,-0.01
+dsa:ML-DSA-65:sign,6193171,6312633,1.93
+device total ML-KEM-768 (cycles),9267869,9383570,1.25
+device total ML-KEM-768 (ms at 168 MHz),55.17,55.85,1.25

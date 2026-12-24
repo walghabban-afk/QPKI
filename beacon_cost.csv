@@ -1,0 +1,19 @@
+quantity,value
+beacon frame payload (B),3335
+verification latency (ms),14.38
+verification energy (mJ),4.224
+reception air time (ms),118.8
+reception energy @30 mW (mJ),3.564
+reception energy @45 mW (mJ),5.347
+reception energy @60 mW (mJ),7.129
+energy per beacon @30 mW (mJ),7.788
+energy per beacon @45 mW (mJ),9.57
+energy per beacon @60 mW (mJ),11.353
+beacons per day,48
+daily beacon energy @30 mW (mJ),373.8
+daily beacon energy @45 mW (mJ),459.4
+daily beacon energy @60 mW (mJ),544.9
+"daily beacon energy, verification only (mJ)",202.7
+share of daily handshake budget @30 mW (%),11.87
+share of daily handshake budget @45 mW (%),11.74
+share of daily handshake budget @60 mW (%),11.64

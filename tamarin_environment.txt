@@ -1,0 +1,3 @@
+tamarin-prover 1.10.0 (official linux64 release binary), Maude 3.5 (official GitHub release; Tamarin reports: checking version: 3.5. OK.)
+command: LC_ALL=C.UTF-8 tamarin-prover --prove formal/qpki_handshake.spthy
+The same six verdicts and step counts were obtained in an earlier run with Maude 3.2.
